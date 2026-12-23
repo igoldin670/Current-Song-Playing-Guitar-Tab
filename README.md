@@ -1,3 +1,19 @@
 # Current Song Playing Guitar Tab
-This app is a handy tool designed for guitar enthusiasts who want to effortlessly access guitar tabs for the songs they're currently listening to on Spotify. 
-By integrating with Spotify's API to retrieve the currently playing track and Seleniums API to fetch corresponding guitar tabs and open a Chrome tab with the current song, the app bridges the gap between music streaming and playing along with your favorite tunes.
+
+This opens the guitar tab for whatever you're playing on Spotify. It checks your current track every five seconds, and when the song changes it searches Songsterr and opens the matching tab in Chrome.
+
+## Run it
+
+You need Chrome, Python 3, and a Spotify app from the [developer dashboard](https://developer.spotify.com/dashboard).
+
+```bash
+cd Spotify
+pip install spotipy selenium beautifulsoup4
+python main.py
+```
+
+Before the first run, put your own app's client ID, client secret, and redirect URI in `spotify_info.py`. Don't commit them.
+
+If Songsterr has no tab with a matching artist and title, the browser stays on the search results. Songs with several artists are the most likely to miss, because all of the names go into the search.
+
+[License](LICENSE)
